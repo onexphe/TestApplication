@@ -1288,7 +1288,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    */
 
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[3], "./app.json").name, () => _App.default);
-},0,[1,2,627,644],"index.js");
+},0,[1,2,627,635],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {
@@ -100425,20 +100425,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    */
   function App() {
     var isDarkMode = (0, _reactNative.useColorScheme)() === 'dark';
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[2], "react-native-safe-area-context").SafeAreaProvider, {
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.SafeAreaView, {
+      style: styles.container,
       children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.StatusBar, {
         barStyle: isDarkMode ? 'light-content' : 'dark-content'
-      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(AppContent, {})]
-    });
-  }
-  function AppContent() {
-    var safeAreaInsets = (0, _$$_REQUIRE(_dependencyMap[2], "react-native-safe-area-context").useSafeAreaInsets)();
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-      style: styles.container,
-      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[3], "@react-native/new-app-screen").NewAppScreen, {
-        templateFileName: "App.tsx",
-        safeAreaInsets: safeAreaInsets
-      })
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[2], "@react-native/new-app-screen").NewAppScreen, {
+        templateFileName: "App.tsx"
+      })]
     });
   }
   var styles = _reactNative.StyleSheet.create({
@@ -100447,339 +100440,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = App;
-},627,[2,81,628,637],"App.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  'use client';
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  Object.keys(_$$_REQUIRE(_dependencyMap[0], "./SafeAreaContext")).forEach(function (key) {
-    if (key === "default" || key === "__esModule") return;
-    if (key in exports && exports[key] === _$$_REQUIRE(_dependencyMap[0], "./SafeAreaContext")[key]) return;
-    Object.defineProperty(exports, key, {
-      enumerable: true,
-      get: function () {
-        return _$$_REQUIRE(_dependencyMap[0], "./SafeAreaContext")[key];
-      }
-    });
-  });
-  Object.keys(_$$_REQUIRE(_dependencyMap[1], "./SafeAreaView")).forEach(function (key) {
-    if (key === "default" || key === "__esModule") return;
-    if (key in exports && exports[key] === _$$_REQUIRE(_dependencyMap[1], "./SafeAreaView")[key]) return;
-    Object.defineProperty(exports, key, {
-      enumerable: true,
-      get: function () {
-        return _$$_REQUIRE(_dependencyMap[1], "./SafeAreaView")[key];
-      }
-    });
-  });
-  Object.keys(_$$_REQUIRE(_dependencyMap[2], "./InitialWindow")).forEach(function (key) {
-    if (key === "default" || key === "__esModule") return;
-    if (key in exports && exports[key] === _$$_REQUIRE(_dependencyMap[2], "./InitialWindow")[key]) return;
-    Object.defineProperty(exports, key, {
-      enumerable: true,
-      get: function () {
-        return _$$_REQUIRE(_dependencyMap[2], "./InitialWindow")[key];
-      }
-    });
-  });
-  Object.keys(_$$_REQUIRE(_dependencyMap[3], "./SafeArea.types")).forEach(function (key) {
-    if (key === "default" || key === "__esModule") return;
-    if (key in exports && exports[key] === _$$_REQUIRE(_dependencyMap[3], "./SafeArea.types")[key]) return;
-    Object.defineProperty(exports, key, {
-      enumerable: true,
-      get: function () {
-        return _$$_REQUIRE(_dependencyMap[3], "./SafeArea.types")[key];
-      }
-    });
-  });
-},628,[629,632,634,636],"node_modules/react-native-safe-area-context/src/index.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.SafeAreaInsetsContext = exports.SafeAreaFrameContext = exports.SafeAreaContext = exports.SafeAreaConsumer = void 0;
-  exports.SafeAreaListener = SafeAreaListener;
-  exports.SafeAreaProvider = SafeAreaProvider;
-  exports.useSafeArea = useSafeArea;
-  exports.useSafeAreaFrame = useSafeAreaFrame;
-  exports.useSafeAreaInsets = useSafeAreaInsets;
-  exports.withSafeAreaInsets = withSafeAreaInsets;
-  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
-  var _jsxFileName = "/Users/onexph/DevEcoStudioProjects/AwesomeProject/node_modules/react-native-safe-area-context/src/SafeAreaContext.tsx";
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  var isDev = process.env.NODE_ENV !== 'production';
-  var SafeAreaInsetsContext = exports.SafeAreaInsetsContext = React.createContext(null);
-  if (isDev) {
-    SafeAreaInsetsContext.displayName = 'SafeAreaInsetsContext';
-  }
-  var SafeAreaFrameContext = exports.SafeAreaFrameContext = React.createContext(null);
-  if (isDev) {
-    SafeAreaFrameContext.displayName = 'SafeAreaFrameContext';
-  }
-  function SafeAreaProvider({
-    children,
-    initialMetrics,
-    initialSafeAreaInsets,
-    style,
-    ...others
-  }) {
-    var parentInsets = useParentSafeAreaInsets();
-    var parentFrame = useParentSafeAreaFrame();
-    var _React$useState = React.useState(initialMetrics?.insets ?? initialSafeAreaInsets ?? parentInsets ?? null),
-      _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
-      insets = _React$useState2[0],
-      setInsets = _React$useState2[1];
-    var _React$useState3 = React.useState(initialMetrics?.frame ?? parentFrame ?? {
-        // Backwards compat so we render anyway if we don't have frame.
-        x: 0,
-        y: 0,
-        width: _reactNative.Dimensions.get('window').width,
-        height: _reactNative.Dimensions.get('window').height
-      }),
-      _React$useState4 = (0, _slicedToArray2.default)(_React$useState3, 2),
-      frame = _React$useState4[0],
-      setFrame = _React$useState4[1];
-    var onInsetsChange = React.useCallback(event => {
-      var _event$nativeEvent = event.nativeEvent,
-        nextFrame = _event$nativeEvent.frame,
-        nextInsets = _event$nativeEvent.insets;
-      setFrame(curFrame => {
-        if (
-        // Backwards compat with old native code that won't send frame.
-        nextFrame && (nextFrame.height !== curFrame.height || nextFrame.width !== curFrame.width || nextFrame.x !== curFrame.x || nextFrame.y !== curFrame.y)) {
-          return nextFrame;
-        } else {
-          return curFrame;
-        }
-      });
-      setInsets(curInsets => {
-        if (!curInsets || nextInsets.bottom !== curInsets.bottom || nextInsets.left !== curInsets.left || nextInsets.right !== curInsets.right || nextInsets.top !== curInsets.top) {
-          return nextInsets;
-        } else {
-          return curInsets;
-        }
-      });
-    }, []);
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "./NativeSafeAreaProvider").NativeSafeAreaProvider, {
-      style: [styles.fill, style],
-      onInsetsChange: onInsetsChange,
-      ...others,
-      children: insets != null ? /*#__PURE__*/(0, _jsxRuntime.jsx)(SafeAreaFrameContext.Provider, {
-        value: frame,
-        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(SafeAreaInsetsContext.Provider, {
-          value: insets,
-          children: children
-        })
-      }) : null
-    });
-  }
-  function SafeAreaListener({
-    onChange,
-    style,
-    children,
-    ...others
-  }) {
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "./NativeSafeAreaProvider").NativeSafeAreaProvider, {
-      ...others,
-      style: [styles.fill, style],
-      onInsetsChange: e => {
-        onChange({
-          insets: e.nativeEvent.insets,
-          frame: e.nativeEvent.frame
-        });
-      },
-      children: children
-    });
-  }
-  var styles = _reactNative.StyleSheet.create({
-    fill: {
-      flex: 1
-    }
-  });
-  function useParentSafeAreaInsets() {
-    return React.useContext(SafeAreaInsetsContext);
-  }
-  function useParentSafeAreaFrame() {
-    return React.useContext(SafeAreaFrameContext);
-  }
-  var NO_INSETS_ERROR = 'No safe area value available. Make sure you are rendering `<SafeAreaProvider>` at the top of your app.';
-  function useSafeAreaInsets() {
-    var insets = React.useContext(SafeAreaInsetsContext);
-    if (insets == null) {
-      throw new Error(NO_INSETS_ERROR);
-    }
-    return insets;
-  }
-  function useSafeAreaFrame() {
-    var frame = React.useContext(SafeAreaFrameContext);
-    if (frame == null) {
-      throw new Error(NO_INSETS_ERROR);
-    }
-    return frame;
-  }
-  function withSafeAreaInsets(WrappedComponent) {
-    return React.forwardRef((props, ref) => {
-      var insets = useSafeAreaInsets();
-      return /*#__PURE__*/(0, _jsxRuntime.jsx)(WrappedComponent, {
-        ...props,
-        insets: insets,
-        ref: ref
-      });
-    });
-  }
-
-  /**
-   * @deprecated
-   */
-  function useSafeArea() {
-    return useSafeAreaInsets();
-  }
-
-  /**
-   * @deprecated
-   */
-  var SafeAreaConsumer = exports.SafeAreaConsumer = SafeAreaInsetsContext.Consumer;
-
-  /**
-   * @deprecated
-   */
-  var SafeAreaContext = exports.SafeAreaContext = SafeAreaInsetsContext;
-},629,[1,29,49,2,81,630],"node_modules/react-native-safe-area-context/src/SafeAreaContext.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  Object.defineProperty(exports, "NativeSafeAreaProvider", {
-    enumerable: true,
-    get: function () {
-      return _NativeSafeAreaProvider.default;
-    }
-  });
-  var _NativeSafeAreaProvider = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "./specs/NativeSafeAreaProvider"));
-},630,[1,631],"node_modules/react-native-safe-area-context/src/NativeSafeAreaProvider.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = exports.__INTERNAL_VIEW_CONFIG = void 0;
-  var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
-  var nativeComponentName = 'RNCSafeAreaProvider';
-  var __INTERNAL_VIEW_CONFIG = exports.__INTERNAL_VIEW_CONFIG = {
-    uiViewClassName: "RNCSafeAreaProvider",
-    directEventTypes: {
-      topInsetsChange: {
-        registrationName: "onInsetsChange"
-      }
-    },
-    validAttributes: {
-      ..._$$_REQUIRE(_dependencyMap[2], "react-native/Libraries/NativeComponent/ViewConfigIgnore").ConditionallyIgnoredEventHandlers({
-        onInsetsChange: true
-      })
-    }
-  };
-  var _default = exports.default = _$$_REQUIRE(_dependencyMap[3], "react-native/Libraries/NativeComponent/NativeComponentRegistry").get(nativeComponentName, () => __INTERNAL_VIEW_CONFIG);
-},631,[1,336,149,97],"node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaProvider.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.SafeAreaView = void 0;
-  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var React = _react;
-  var _NativeSafeAreaView = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./specs/NativeSafeAreaView"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _jsxFileName = "/Users/onexph/DevEcoStudioProjects/AwesomeProject/node_modules/react-native-safe-area-context/src/SafeAreaView.tsx";
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  var defaultEdges = {
-    top: 'additive',
-    left: 'additive',
-    bottom: 'additive',
-    right: 'additive'
-  };
-  var SafeAreaView = exports.SafeAreaView = React.forwardRef(({
-    edges,
-    ...props
-  }, ref) => {
-    var nativeEdges = (0, _react.useMemo)(() => {
-      if (edges == null) {
-        return defaultEdges;
-      }
-      var edgesObj = Array.isArray(edges) ? edges.reduce((acc, edge) => {
-        acc[edge] = 'additive';
-        return acc;
-      }, {}) :
-      // ts has trouble with refining readonly arrays.
-      edges;
-
-      // make sure that we always pass all edges, required for fabric
-      var requiredEdges = {
-        top: edgesObj.top ?? 'off',
-        right: edgesObj.right ?? 'off',
-        bottom: edgesObj.bottom ?? 'off',
-        left: edgesObj.left ?? 'off'
-      };
-      return requiredEdges;
-    }, [edges]);
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_NativeSafeAreaView.default, {
-      ...props,
-      edges: nativeEdges,
-      ref: ref
-    });
-  });
-},632,[1,49,633,81],"node_modules/react-native-safe-area-context/src/SafeAreaView.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = exports.__INTERNAL_VIEW_CONFIG = void 0;
-  var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
-  var nativeComponentName = 'RNCSafeAreaView';
-  var __INTERNAL_VIEW_CONFIG = exports.__INTERNAL_VIEW_CONFIG = {
-    uiViewClassName: "RNCSafeAreaView",
-    validAttributes: {
-      mode: true,
-      edges: true
-    }
-  };
-  var _default = exports.default = _$$_REQUIRE(_dependencyMap[2], "react-native/Libraries/NativeComponent/NativeComponentRegistry").get(nativeComponentName, () => __INTERNAL_VIEW_CONFIG);
-},633,[1,336,97],"node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaView.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.initialWindowSafeAreaInsets = exports.initialWindowMetrics = void 0;
-  var _NativeSafeAreaContext = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "./specs/NativeSafeAreaContext"));
-  var initialWindowMetrics = exports.initialWindowMetrics = _NativeSafeAreaContext.default?.getConstants?.()?.initialWindowMetrics ?? null;
-
-  /**
-   * @deprecated
-   */
-  var initialWindowSafeAreaInsets = exports.initialWindowSafeAreaInsets = initialWindowMetrics?.insets;
-},634,[1,635],"node_modules/react-native-safe-area-context/src/InitialWindow.native.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var _default = exports.default = _reactNative.TurboModuleRegistry.get('RNCSafeAreaContext');
-},635,[2],"node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaContext.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-},636,[],"node_modules/react-native-safe-area-context/src/SafeArea.types.ts");
+},627,[2,81,628],"App.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -100792,7 +100453,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _NewAppScreen = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "./NewAppScreen"));
-},637,[1,638],"node_modules/@react-native/new-app-screen/src/index.js");
+},628,[1,629],"node_modules/@react-native/new-app-screen/src/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -100972,7 +100633,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       fontWeight: '600'
     }
   });
-},638,[1,639,49,2,640,81,641,642,643],"node_modules/@react-native/new-app-screen/src/NewAppScreen.js");
+},629,[1,630,49,2,631,81,632,633,634],"node_modules/@react-native/new-app-screen/src/NewAppScreen.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -101028,7 +100689,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     url: 'https://x.com/reactnative'
   }];
   var _default = exports.default = Links;
-},639,[],"node_modules/@react-native/new-app-screen/src/Links.js");
+},630,[],"node_modules/@react-native/new-app-screen/src/Links.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -101047,7 +100708,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       })
     });
   }
-},640,[76],"node_modules/@react-native-oh/react-native-harmony/Libraries/Core/Devtools/openURLInBrowser.js");
+},631,[76],"node_modules/@react-native-oh/react-native-harmony/Libraries/Core/Devtools/openURLInBrowser.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -101097,7 +100758,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       ...props
     });
   }
-},641,[49,2,81],"node_modules/@react-native/new-app-screen/src/Theme.js");
+},632,[49,2,81],"node_modules/@react-native/new-app-screen/src/Theme.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
     "__packager_asset": true,
@@ -101109,7 +100770,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     "name": "react-dark",
     "type": "png"
   });
-},642,[383],"node_modules/@react-native/new-app-screen/src/assets/react-dark.png");
+},633,[383],"node_modules/@react-native/new-app-screen/src/assets/react-dark.png");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
     "__packager_asset": true,
@@ -101121,13 +100782,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     "name": "react-light",
     "type": "png"
   });
-},643,[383],"node_modules/@react-native/new-app-screen/src/assets/react-light.png");
+},634,[383],"node_modules/@react-native/new-app-screen/src/assets/react-light.png");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "AwesomeProject",
   "displayName": "AwesomeProject"
 }
 ;
-},644,[],"app.json");
+},635,[],"app.json");
 __r(3);
 __r(0);
