@@ -19,7 +19,7 @@ DevEcoStudioProjects/
         ├── cpp/
         │   ├── CMakeLists.txt
         │   └── PackageProvider.cpp
-        └── resources/rawfile/bundle.harmony.js
+        └── resources/rawfile/            ← bundle.harmony.js (离线时需手动放置)
 ```
 
 ---
@@ -170,6 +170,56 @@ cp harmony/entry/src/main/resources/rawfile/bundle.harmony.js \
 
 ---
 
+## 问题七：Metro 热加载 — 虚拟手机连不上 Metro
+
+### 现象
+- Metro 在开发机正常运行
+- 应用启动后报错：`None of the provided JSBundleProvider was able to load a bundle`
+- 虚拟手机上 Metro 连接失败
+
+### 根因
+虚拟手机中的 `localhost:8081` 指向的是**设备自身的 8081 端口**，而非开发机的 Metro 服务。Metro 默认绑定 `127.0.0.1`，外部设备无法直接访问。
+
+### 修复
+使用 `hdc rport` 将虚拟手机的 8081 端口映射到开发机的 8081 端口：
+```sh
+hdc rport tcp:8081 tcp:8081
+```
+
+映射后，虚拟手机访问 `localhost:8081` 即等同于访问开发机的 Metro 服务。
+
+### 备选方案
+如果 `hdc rport` 不可用，也可让 Metro 监听所有网络接口：
+```sh
+npx react-native start --host 0.0.0.0
+```
+然后虚拟手机通过开发机的局域网 IP 连接。
+
+---
+
+## 问题八：rawfile bundle 文件丢失
+
+### 现象
+- 先前已成功生成并复制 `bundle.harmony.js` 到 rawfile
+- DevEco Studio Rebuild 后 rawfile 目录变空
+- 导致 `ResourceJSBundleProvider` 加载失败
+
+### 根因
+DevEco Studio 的构建过程（尤其是 Clean Project / Rebuild）会清理 `resources/rawfile/` 目录，手动放置的 bundle 文件被删除。
+
+### 解决方案
+每次 rebuild 后需要重新复制 bundle：
+```sh
+cd AwesomeProject
+npm run dev
+cp harmony/entry/src/main/resources/rawfile/bundle.harmony.js \
+   ../TestApplication/entry/src/main/resources/rawfile/
+```
+
+或者完全依赖 Metro 热加载（端口映射正常时无需 rawfile bundle）。
+
+---
+
 ## 三种 Bundle 加载方式
 
 | 方式 | Provider | 适用场景 |
@@ -189,3 +239,5 @@ cp harmony/entry/src/main/resources/rawfile/bundle.harmony.js \
 3. **隔离 bundle 提供方式** — 先用 `ResourceJSBundleProvider` 排除 Metro 连接问题
 4. **检查缺失的 TurboModule** — 日志中 `Couldn't provide turbo module "XXX"` 表示需要注册对应模块
 5. **检查缺失的 Fabric 组件** — 日志中 `Couldn't find ComponentJSIBinder for: XXX` 表示 RNOH 不支持该原生组件
+6. **Metro 连接不上** — 虚拟手机中 `localhost` 指向设备自身而非开发机，需使用 `hdc rport tcp:8081 tcp:8081` 端口映射
+7. **rawfile 目录被清空** — DevEco Studio 的 Clean/Rebuild 可能清空 rawfile 目录，离线方案需重新复制 bundle
