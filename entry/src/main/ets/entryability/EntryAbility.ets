@@ -9,8 +9,8 @@ export default class EntryAbility extends RNAbility {
     return 'pages/Index';
   }
 
-  override onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    super.onCreate(want, launchParam);
+  override onCreate(want: Want): void {
+    super.onCreate(want);
     try {
       this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
     } catch (err) {

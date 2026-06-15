@@ -2,7 +2,7 @@
   "modelVersion": "6.1.1",
   "description": "Please describe the basic information.",
   "dependencies": {
-    "@rnoh/react-native-openharmony": "0.77.72"
+    "@rnoh/react-native-openharmony": "0.77.33"
   },
   "devDependencies": {
     "@ohos/hypium": "1.0.25",
