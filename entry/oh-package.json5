@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "@rnoh/react-native-openharmony": "^0.82.30"
+    "@rnoh/react-native-openharmony": "0.77.72"
   },
   "devDependencies": {},
   "dynamicDependencies": {}
