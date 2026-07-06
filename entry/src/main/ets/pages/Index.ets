@@ -1,8 +1,5 @@
 import {
-  AnyJSBundleProvider,
   ComponentBuilderContext,
-  FileJSBundleProvider,
-  MetroJSBundleProvider,
   ResourceJSBundleProvider,
   RNApp,
   RNOHErrorDialog,
@@ -22,6 +19,7 @@ const wrappedCustomRNComponentBuilder = wrapBuilder(buildCustomRNComponent)
 struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
+  @State enableBackgroundModeOnInvisible: boolean = true
   private logger!: RNOHLogger
 
   aboutToAppear() {
@@ -33,9 +31,6 @@ struct Index {
   }
 
   onBackPress(): boolean | undefined {
-    // NOTE: this is required since `Ability`'s `onBackPressed` function always
-    // terminates or puts the app in the background, but we want Ark to ignore it completely
-    // when handled by RN
     this.rnohCoreContext!.dispatchBackPress()
     return true
   }
@@ -46,12 +41,25 @@ struct Index {
         if (this.rnohCoreContext?.isDebugModeEnabled) {
           RNOHErrorDialog({ ctx: this.rnohCoreContext })
         }
+        Row() {
+          Text('防空跑模式: ')
+          Toggle({ type: ToggleType.Switch, isOn: this.enableBackgroundModeOnInvisible })
+            .selectedColor('#007DFF')
+            .onChange((isOn: boolean) => {
+              this.enableBackgroundModeOnInvisible = isOn
+            })
+        }
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 8 })
+        .justifyContent(FlexAlign.End)
+
         RNApp({
           rnInstanceConfig: {
             createRNPackages,
             enableNDKTextMeasuring: true,
             enableBackgroundExecutor: false,
             enableCAPIArchitecture: true,
+            enableBackgroundModeOnInvisible: this.enableBackgroundModeOnInvisible,
             arkTsComponentNames: []
           },
           initialProps: { "foo": "bar" } as Record<string, string>,
@@ -61,12 +69,7 @@ struct Index {
             rnInstance.enableFeatureFlag("ENABLE_RN_INSTANCE_CLEAN_UP")
           },
           jsBundleProvider: new TraceJSBundleProviderDecorator(
-            new AnyJSBundleProvider([
-              new MetroJSBundleProvider(),
-              new FileJSBundleProvider('/data/storage/el2/base/files/bundle.harmony.js'),
-              new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'hermes_bundle.hbc'),
-              new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js')
-            ]),
+            new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js'),
             this.rnohCoreContext.logger),
         })
       }
