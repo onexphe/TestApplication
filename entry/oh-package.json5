@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "@rnoh/react-native-openharmony": "0.77.33"
+    "@rnoh/react-native-openharmony": "./libs/react_native_openharmony.har"
   },
   "devDependencies": {},
   "dynamicDependencies": {}
